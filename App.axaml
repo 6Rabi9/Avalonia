@@ -1,0 +1,26 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="OBUV.App"
+             RequestedThemeVariant="Light"> <!-- ВОТ ЭТА СТРОКА -->
+    <Application.Styles>
+         <FluentTheme />
+        <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml"/>
+        
+        <!-- Установка шрифта Calibri для всего приложения -->
+        <Style Selector="Window">
+            <Setter Property="FontFamily" Value="Calibri, Segoe UI, sans-serif"/>
+        </Style>
+        <Style Selector="TextBlock">
+            <Setter Property="FontFamily" Value="Calibri, Segoe UI, sans-serif"/>
+        </Style>
+        <Style Selector="Button">
+            <Setter Property="FontFamily" Value="Calibri, Segoe UI, sans-serif"/>
+        </Style>
+        <Style Selector="TextBox">
+            <Setter Property="FontFamily" Value="Calibri, Segoe UI, sans-serif"/>
+        </Style>
+        <FluentTheme />
+        <!-- Стили DataGrid, которые мы добавляли ранее -->
+        <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml"/>
+    </Application.Styles>
+</Application>

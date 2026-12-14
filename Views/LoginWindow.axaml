@@ -1,0 +1,28 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:OBUV.ViewModels"
+        x:Class="OBUV.Views.LoginWindow"
+        x:DataType="vm:LoginViewModel"
+        Title="Авторизация - OBUV"
+        Width="380" Height="260"
+        WindowStartupLocation="CenterScreen"
+        CanResize="False">
+
+    <Border Padding="30">
+        <StackPanel Spacing="15">
+            <TextBlock Text="Вход в систему" FontSize="22" FontWeight="Bold" HorizontalAlignment="Center"/>
+
+            <TextBlock Text="Логин:"/>
+            <TextBox Text="{Binding Login}" Watermark="Введите логин (например, isivanov)"/>
+
+            <TextBlock Text="{Binding ErrorMessage}" Foreground="Red" TextWrapping="Wrap"
+                       IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+
+            <Button Content="Войти" Command="{Binding LoginCommand}" 
+                    IsEnabled="{Binding !IsBusy}"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Classes="accent"/>
+            <Button Content="Войти как гость" Command="{Binding LoginAsGuestCommand}" 
+        HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>        
+        </StackPanel>
+    </Border>
+</Window>

@@ -1,0 +1,33 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:OBUV.ViewModels"
+        x:Class="OBUV.Views.OrdersWindow"
+        x:DataType="vm:OrdersViewModel"
+        Title="Управление заказами"
+        Width="800" Height="500"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid RowDefinitions="Auto, *" Margin="20">
+        <Button Grid.Row="0" Content="Обновить список" Command="{Binding LoadOrdersCommand}" HorizontalAlignment="Left" Margin="0,0,0,10"/>
+        
+        <DataGrid Grid.Row="1" ItemsSource="{Binding Orders}" AutoGenerateColumns="False" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Номер" Binding="{Binding OrderNumber}" Width="100"/>
+                <DataGridTextColumn Header="Дата" Binding="{Binding OrderDate, StringFormat='{}{0:dd.MM.yyyy HH:mm}'}" Width="150"/>
+                <DataGridTextColumn Header="Клиент" Binding="{Binding Name}" Width="*"/>
+                <DataGridTextColumn Header="Сумма" Binding="{Binding Total, StringFormat='{}{0} ₽'}" Width="120"/>
+                
+                <DataGridTemplateColumn Header="Действия" Width="100">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Content="Удалить" 
+                                    Command="{Binding $parent[Window].((vm:OrdersViewModel)DataContext).DeleteOrderCommand}"
+                                    CommandParameter="{Binding}"
+                                    Background="#FFEBEE" Foreground="#D32F2F" BorderThickness="0"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Window>
